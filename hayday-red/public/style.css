@@ -1,0 +1,358 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #e8f5e9;
+    color: #2e3b2f;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Login */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 67, 50, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.login-card {
+    background: #fffdf5;
+    padding: 2.2rem;
+    border-radius: 16px;
+    text-align: center;
+    width: 360px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 4px solid #8d6e63;
+}
+
+.login-card h1 {
+    margin-top: 0;
+    color: #2e7d32;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 2px solid #a5d6a7;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 12px;
+    background: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background: #f57c00;
+}
+
+/* Barra superior */
+.top-bar {
+    background: #388e3c;
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.badge {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-right: 8px;
+}
+
+.badge.coins {
+    background: #fbc02d;
+    color: #3e2723;
+}
+
+.barn-inventory span {
+    background: #fffdf5;
+    color: #3e2723;
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin: 0 4px;
+    font-weight: 600;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #76ff03;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* Layout Principal */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr 1fr;
+    gap: 18px;
+    padding: 20px;
+    max-width: 1440px;
+    margin: auto;
+}
+
+.panel {
+    background: #fffdf5;
+    border-radius: 14px;
+    padding: 16px;
+    border: 2px solid #c8e6c9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.panel h2,
+.panel h3 {
+    margin-top: 0;
+    color: #1b5e20;
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 8px;
+}
+
+/* Parcelas */
+.seed-selector {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+.seed-btn {
+    padding: 6px 10px;
+    border: 2px solid #a5d6a7;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.seed-btn.active {
+    background: #4caf50;
+    color: white;
+    border-color: #2e7d32;
+}
+
+.plots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.plot {
+    height: 115px;
+    background: #795548;
+    border: 4px solid #5d4037;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.12s;
+    text-align: center;
+    padding: 8px;
+}
+
+.plot:hover {
+    transform: scale(1.02);
+}
+
+.plot.growing {
+    background: #689f38;
+    border-color: #33691e;
+}
+
+.plot.ready {
+    background: #fbc02d;
+    border-color: #f57f17;
+    color: #3e2723;
+    font-weight: bold;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+/* Mercado */
+.sell-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.sell-form select,
+.sell-form input {
+    padding: 8px;
+    border: 1px solid #bdbdbd;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.sell-form button {
+    background: #0288d1;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.market-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.market-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f8e9;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #aed581;
+}
+
+.buy-btn {
+    background: #43a047;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.buy-btn:disabled {
+    background: #bdbdbd;
+    cursor: not-allowed;
+}
+
+/* Chat y Monitor de Red */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.online-list {
+    font-size: 0.85rem;
+    color: #2e7d32;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.chat-messages {
+    height: 160px;
+    overflow-y: auto;
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+}
+
+.chat-msg {
+    margin-bottom: 5px;
+}
+
+.chat-msg.system {
+    color: #6a1b9a;
+    font-style: italic;
+}
+
+.chat-form {
+    display: flex;
+    gap: 6px;
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.chat-form button {
+    background: #5e35b1;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.net-monitor h3 {
+    color: #0d47a1;
+}
+
+.net-logs {
+    height: 170px;
+    overflow-y: auto;
+    background: #1e1e1e;
+    color: #00e676;
+    font-family: monospace;
+    font-size: 0.78rem;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.net-logs div {
+    margin-bottom: 4px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 2px;
+}
+
+/* Notificación flotante */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #323232;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 200;
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Hay Day - Prototipo en Red</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Pantalla de Login -->
+    <div id="login-screen" class="overlay">
+        <div class="login-card">
+            <h1>🌾 Mini Hay Day</h1>
+            <p>Simulación Multijugador en Red (WebSockets + SQLite)</p>
+            <input type="text" id="username-input" placeholder="Nombre de tu granja (ej. GranjaJose)" maxlength="20">
+            <button id="login-btn">Entrar a la Granja</button>
+        </div>
+    </div>
+
+    <!-- Interfaz Principal del Juego -->
+    <div id="game-container" class="hidden">
+        <header class="top-bar">
+            <div class="farmer-info">
+                <span class="badge">🚜 Granjero: <strong id="display-username">-</strong></span>
+                <span class="badge coins">💰 Monedas: <strong id="display-coins">0</strong></span>
+            </div>
+            <div class="barn-inventory">
+                <span>🌾 Trigo: <strong id="inv-wheat">0</strong></span>
+                <span>🌽 Maíz: <strong id="inv-corn">0</strong></span>
+                <span>🥕 Zanahoria: <strong id="inv-carrot">0</strong></span>
+            </div>
+            <div class="network-status">
+                <span class="dot"></span> En línea: <strong id="online-count">0</strong>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Panel Izquierdo: Parcelas de Cultivo -->
+            <section class="panel farm-panel">
+                <h2>🌱 Mis Parcelas de Cultivo</h2>
+                <div class="seed-selector">
+                    <span>Semilla seleccionada:</span>
+                    <button class="seed-btn active" data-crop="wheat">🌾 Trigo (10s)</button>
+                    <button class="seed-btn" data-crop="corn">🌽 Maíz (20s)</button>
+                    <button class="seed-btn" data-crop="carrot">🥕 Zanahoria (30s)</button>
+                </div>
+                <div id="plots-grid" class="plots-grid"></div>
+            </section>
+
+            <!-- Panel Central: Puesto de Venta (Roadside Shop) -->
+            <section class="panel market-panel">
+                <h2>🏪 Puesto de Venta Global (Tiempo Real)</h2>
+
+                <form id="sell-form" class="sell-form">
+                    <select id="sell-crop">
+                        <option value="wheat">🌾 Trigo</option>
+                        <option value="corn">🌽 Maíz</option>
+                        <option value="carrot">🥕 Zanahoria</option>
+                    </select>
+                    <input type="number" id="sell-qty" min="1" max="50" value="2" placeholder="Cant.">
+                    <input type="number" id="sell-price" min="1" max="500" value="10" placeholder="Precio 💰">
+                    <button type="submit">Publicar Venta</button>
+                </form>
+
+                <div id="market-list" class="market-list"></div>
+            </section>
+
+            <!-- Panel Derecho: Vecindario y Monitor de Red -->
+            <section class="panel side-panel">
+                <div class="chat-box">
+                    <h3>💬 Chat del Vecindario</h3>
+                    <div id="online-list" class="online-list"></div>
+                    <div id="chat-messages" class="chat-messages"></div>
+                    <form id="chat-form" class="chat-form">
+                        <input type="text" id="chat-input" placeholder="Escribe al vecindario...">
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+
+                <div class="net-monitor">
+                    <h3>📡 Monitor de Paquetes WebSocket</h3>
+                    <div id="net-logs" class="net-logs"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Cliente de Socket.IO inyectado automáticamente por el servidor -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+
+</html>
